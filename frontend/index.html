@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HavenLearn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-logo">🕊️</span>
+        <span class="brand-title">HavenLearn</span>
+      </div>
+      <div class="status">
+        <span id="dbStatus" class="badge badge-warning">Checking safety</span>
+      </div>
+    </header>
+    <main class="main">
+      <section class="auth-card">
+        <h1 class="title">Welcome</h1>
+        <p class="subtitle">A safe space to learn, share and get help</p>
+        <div class="auth-toggle">
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="registerTab" class="tab">Register</button>
+        </div>
+        <div class="role-select">
+          <label for="role">I am a</label>
+          <select id="role">
+            <option value="child">Child</option>
+            <option value="educator">Educator</option>
+            <option value="social_worker">Social worker</option>
+            <option value="guardian">Guardian</option>
+          </select>
+        </div>
+        <form id="loginForm" class="form">
+          <input id="loginName" type="text" placeholder="Name" autocomplete="name">
+          <input id="loginEmail" type="email" placeholder="Email" autocomplete="email" required>
+          <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="submit" class="primary">Enter Haven</button>
+        </form>
+        <form id="registerForm" class="form hidden">
+          <input id="regName" type="text" placeholder="Name" required>
+          <input id="regEmail" type="email" placeholder="Email" required>
+          <input id="regPassword" type="password" placeholder="Password" required>
+          <div id="childProfileFields" class="child-extra">
+            <input id="childAge" type="number" min="4" max="20" placeholder="Age">
+            <input id="childGrade" type="text" placeholder="Grade or level">
+          </div>
+          <button type="submit" class="primary">Create account</button>
+        </form>
+        <p id="authMessage" class="message"></p>
+      </section>
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2 id="dashGreeting"></h2>
+            <p id="dashRole" class="muted"></p>
+          </div>
+          <button id="logoutBtn" class="ghost">Logout</button>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <h3>Learning corner</h3>
+            <div class="panel-body">
+              <label class="field-label" for="filterGrade">Choose grade or level</label>
+              <select id="filterGrade">
+                <option value="">All</option>
+                <option value="P1">P1</option>
+                <option value="P2">P2</option>
+                <option value="P3">P3</option>
+                <option value="P4">P4</option>
+                <option value="P5">P5</option>
+                <option value="P6">P6</option>
+              </select>
+              <button id="loadModulesBtn" class="secondary">Show lessons</button>
+              <ul id="modulesList" class="list"></ul>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Safety voice</h3>
+            <div class="panel-body">
+              <p class="muted">You can share if you feel unsafe. You can hide your name.</p>
+              <label class="field-toggle">
+                <input id="reportAnon" type="checkbox">
+                <span>Keep my name secret</span>
+              </label>
+              <input id="reportCategory" type="text" placeholder="Type of problem">
+              <select id="reportSeverity">
+                <option value="low">Small</option>
+                <option value="medium">Serious</option>
+                <option value="high">Very serious</option>
+              </select>
+              <textarea id="reportText" placeholder="Tell us what happened"></textarea>
+              <button id="sendReportBtn" class="danger">Send report</button>
+              <p id="reportMessage" class="message"></p>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Messages</h3>
+            <div class="panel-body">
+              <input id="messageTo" type="text" placeholder="Recipient user id">
+              <textarea id="messageBody" placeholder="Write a short message"></textarea>
+              <button id="sendMessageBtn" class="secondary">Send</button>
+              <ul id="messagesList" class="list small"></ul>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>My progress</h3>
+            <div class="panel-body">
+              <button id="loadProgressBtn" class="secondary">Show my progress</button>
+              <ul id="progressList" class="list small"></ul>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
