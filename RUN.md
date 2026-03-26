@@ -10,7 +10,7 @@ Open a terminal and run:
 
 ```bash
 cd /home/rcaa/Desktop/save-haven/backend
-MONGO_URI="mongodb+srv://beullarugero6_db_user:I1QknQ55x55e0XXd@cluster0.etrpna6.mongodb.net/havenlearn" PORT=5000 JWT_SECRET=changeme npm start
+MONGO_URI="your_mongodb_connection_string" PORT=5000 JWT_SECRET=your_secure_jwt_secret npm start
 ```
 
 You should see:
