@@ -10,7 +10,7 @@ Open a terminal and run:
 
 ```bash
 cd /home/rcaa/Desktop/save-haven/backend
-MONGO_URI="your_mongodb_connection_string" PORT=5000 JWT_SECRET=your_secure_jwt_secret npm start
+npm start
 ```
 
 You should see:

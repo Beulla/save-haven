@@ -9,14 +9,7 @@
   - `npm install`
 - **Configure MongoDB**
   - Make sure MongoDB is running locally or use a MongoDB Atlas connection string.
-  - Set the environment variables before starting the server, for example:
-
-```bash
-export MONGO_URI="mongodb://localhost:27017/havenlearn"
-export PORT=5000
-export JWT_SECRET="changeme"
-npm start
-```
+  - Create `backend/.env` with the needed configuration before starting the server.
 
 - **Health check**
   - Open `http://localhost:5000/api/health`
